@@ -347,6 +347,93 @@ html[dir="rtl"] .swipe-label:after{content:"  ⇠"}
 }
 </style>
 
+
+<style>
+/* ===== FINAL FILE PATCH: BIG SINGLE TENT + BIRDS FULL PATH ===== */
+.entry-bg{background:#000!important;filter:none!important}
+.entry:before{
+  content:""!important;
+  position:absolute!important;inset:0!important;z-index:1!important;
+  background:radial-gradient(circle at 50% 52%,rgba(255,152,45,.30),transparent 30%)!important;
+  pointer-events:none!important;
+}
+.tent{
+  position:absolute!important;inset:0!important;width:100vw!important;height:100vh!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;z-index:3!important;
+}
+.tent .body{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  background:transparent!important;border:0!important;clip-path:none!important;margin:0!important;
+}
+.tent .body:before{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;top:47%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(1180px,116vw)!important;
+  height:min(760px,68vh)!important;
+  background:
+    linear-gradient(135deg,rgba(122,82,38,.98),rgba(40,25,12,.99) 58%,rgba(12,8,5,.98))!important;
+  clip-path:polygon(50% 0,100% 100%,0 100%)!important;
+  border:4px solid rgba(213,176,106,.82)!important;
+  box-shadow:0 48px 100px rgba(0,0,0,.82), inset 0 -90px 130px rgba(0,0,0,.50)!important;
+}
+.tent .body:after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;top:53%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(460px,46vw)!important;
+  height:min(500px,48vh)!important;
+  background:radial-gradient(circle at 50% 70%,rgba(255,184,82,.82),rgba(255,122,26,.32) 42%,rgba(6,4,2,.98) 72%)!important;
+  clip-path:polygon(50% 0,100% 100%,0 100%)!important;
+  border:2px solid rgba(213,176,106,.55)!important;
+  box-shadow:0 0 70px rgba(255,120,26,.22)!important;
+}
+.tent .light{display:none!important}
+.door-l,.door-r{
+  position:absolute!important;top:53%!important;height:min(500px,48vh)!important;width:min(230px,23vw)!important;
+  background:linear-gradient(135deg,rgba(26,16,8,.99),rgba(112,76,32,.9))!important;
+  border:1px solid rgba(213,176,106,.65)!important;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.72)!important;z-index:5!important;
+}
+.door-l{
+  left:50%!important;right:auto!important;transform:translate(-100%,-50%)!important;
+  clip-path:polygon(100% 0,100% 100%,0 100%)!important;transform-origin:right center!important;
+}
+.door-r{
+  right:50%!important;left:auto!important;transform:translate(100%,-50%)!important;
+  clip-path:polygon(0 0,100% 100%,0 100%)!important;transform-origin:left center!important;
+}
+.entry.open .door-l{transform:translate(-165%,-50%) rotateY(-60deg)!important;opacity:.05!important}
+.entry.open .door-r{transform:translate(165%,-50%) rotateY(60deg)!important;opacity:.05!important}
+.entry-copy{bottom:6%!important;z-index:8!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:0!important}
+.entry-copy h1,.entry-copy p{display:none!important}
+.entry-copy .start-btn{display:inline-flex!important;min-width:190px!important;border:1px solid rgba(213,176,106,.65)!important}
+.ocean{height:92px!important}
+.ocean:after{height:42px!important;top:12px!important}
+.bird-layer{position:fixed!important;inset:0!important;z-index:45!important;pointer-events:none!important;overflow:hidden!important}
+.bird{
+  position:fixed!important;
+  left:0!important;top:0!important;
+  width:82px!important;height:44px!important;
+  animation:birdFullFlight var(--dur,10s) linear forwards!important;
+  will-change:transform!important;
+  opacity:.9!important;
+}
+@keyframes birdFullFlight{
+  0%{transform:translate3d(var(--sx),var(--sy),0) scale(var(--scale)) rotate(var(--rot))}
+  100%{transform:translate3d(var(--ex),calc(var(--sy) - 42px),0) scale(var(--scale)) rotate(var(--rot))}
+}
+@media(max-width:520px){
+  .tent .body:before{width:126vw!important;height:58vh!important;top:46%!important}
+  .tent .body:after{width:56vw!important;height:39vh!important;top:52%!important}
+  .door-l,.door-r{height:39vh!important;width:28vw!important;top:52%!important}
+  .ocean{height:82px!important}
+  .bird{width:64px!important;height:35px!important}
+}
+</style>
+
 </head>
 <body class="lock">
 <div class="entry" id="entry"><div class="entry-bg"></div><div class="fog"></div><div class="tent"><div class="body"></div><div class="light"></div><div class="door-l"></div><div class="door-r"></div></div><div class="entry-copy"><h1 data-i18n="entryTitle">عبدالله كلاسيك</h1><p data-i18n="entryText">رحلة تبدأ من عمق الغابة</p><button class="btn primary start-btn" onclick="startJourney()" data-i18n="start">ابدأ الرحلة</button></div></div>
@@ -481,6 +568,43 @@ window.addEventListener('load',()=>{
     if(Math.random()>.62) setTimeout(spawnCleanBird,850);
   }
   setInterval(spawnCleanBird,6500);
+})();
+</script>
+
+
+<script>
+/* ===== FINAL FILE PATCH: GUARANTEED FULL SCREEN BIRDS ===== */
+(function(){
+  function makeBird(dir){
+    const layer=document.getElementById('birdLayer'); if(!layer) return;
+    const b=document.createElement('div');
+    b.className='bird';
+    const y = (90 + Math.random()*260) + 'px';
+    const scale=(.75 + Math.random()*.45).toFixed(2);
+    const from = dir===1 ? '-180px' : 'calc(100vw + 180px)';
+    const to = dir===1 ? 'calc(100vw + 180px)' : '-180px';
+    b.style.setProperty('--sx', from);
+    b.style.setProperty('--ex', to);
+    b.style.setProperty('--sy', y);
+    b.style.setProperty('--scale', scale);
+    b.style.setProperty('--rot', dir===1 ? '-1deg' : '1deg');
+    b.style.setProperty('--dur', (9 + Math.random()*3) + 's');
+    b.innerHTML=`<svg viewBox="0 0 100 55" xmlns="http://www.w3.org/2000/svg" style="${dir===-1?'transform:scaleX(-1)':''}">
+      <path class="wing-l" d="M49 27 C30 4 10 5 0 18 C20 19 32 31 49 31 Z" fill="rgba(24,28,20,.96)"/>
+      <path class="wing-r" d="M51 27 C70 4 90 5 100 18 C80 19 68 31 51 31 Z" fill="rgba(20,24,18,.96)"/>
+      <ellipse cx="50" cy="29" rx="10" ry="6" fill="rgba(14,16,12,.98)"/>
+      <path d="M57 28 L70 24 L60 32 Z" fill="rgba(12,12,10,.98)"/>
+    </svg>`;
+    layer.appendChild(b);
+    setTimeout(()=>b.remove(),13000);
+  }
+  function wave(){
+    const dir=Math.random()>.5?1:-1;
+    makeBird(dir);
+    if(Math.random()>.55) setTimeout(()=>makeBird(dir),650);
+  }
+  setTimeout(wave,1200);
+  setInterval(wave,6200);
 })();
 </script>
 
