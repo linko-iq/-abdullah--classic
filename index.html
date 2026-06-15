@@ -264,6 +264,89 @@ html[dir="rtl"] .swipe-label:after{content:"  ⇠"}
 }
 </style>
 
+
+<style>
+/* ===== LINKO PATCH: REAL BLACK TENT GATE + SMALL OCEAN + FULL BIRD PATH ===== */
+.entry-bg{
+  background:#000!important;
+  filter:none!important;
+}
+.entry:before{
+  background:radial-gradient(circle at 50% 53%,rgba(255,154,48,.28),transparent 25%)!important;
+}
+.tent{
+  display:grid!important;
+  place-items:center!important;
+}
+.tent .body:before{
+  width:min(860px,92vw)!important;
+  height:min(560px,54vh)!important;
+  top:48%!important;
+  background:
+    linear-gradient(135deg,rgba(95,64,31,.98),rgba(18,13,8,.98)),
+    repeating-linear-gradient(105deg,rgba(255,255,255,.08) 0 3px,transparent 3px 46px)!important;
+  border:3px solid rgba(213,176,106,.78)!important;
+}
+.tent .body:after{
+  width:min(330px,35vw)!important;
+  height:min(360px,36vh)!important;
+  top:51%!important;
+  background:radial-gradient(circle at 50% 72%,rgba(255,177,79,.78),rgba(255,122,26,.28) 42%,rgba(8,5,3,.98) 72%)!important;
+}
+.door-l,.door-r{
+  height:min(360px,36vh)!important;
+  width:min(165px,17.5vw)!important;
+  top:51%!important;
+}
+.entry-copy{
+  bottom:7%!important;
+}
+.entry-copy h1{
+  display:none!important;
+}
+.entry-copy p{
+  display:none!important;
+}
+.entry-copy .start-btn{
+  display:inline-flex!important;
+}
+.ocean{
+  height:105px!important;
+}
+.ocean:after{
+  top:14px!important;
+  height:48px!important;
+  filter:blur(8px)!important;
+}
+.bird{
+  animation:birdFlyFull var(--dur,9s) linear forwards!important;
+}
+@keyframes birdFlyFull{
+  from{transform:translateX(var(--start)) translateY(var(--y)) scale(var(--s)) rotate(var(--r))}
+  to{transform:translateX(var(--end)) translateY(calc(var(--y) - 42px)) scale(var(--s)) rotate(var(--r))}
+}
+@media(max-width:520px){
+  .tent .body:before{
+    width:92vw!important;
+    height:45vh!important;
+    top:46%!important;
+  }
+  .tent .body:after{
+    width:42vw!important;
+    height:31vh!important;
+    top:50%!important;
+  }
+  .door-l,.door-r{
+    height:31vh!important;
+    width:21vw!important;
+    top:50%!important;
+  }
+  .ocean{
+    height:90px!important;
+  }
+}
+</style>
+
 </head>
 <body class="lock">
 <div class="entry" id="entry"><div class="entry-bg"></div><div class="fog"></div><div class="tent"><div class="body"></div><div class="light"></div><div class="door-l"></div><div class="door-r"></div></div><div class="entry-copy"><h1 data-i18n="entryTitle">عبدالله كلاسيك</h1><p data-i18n="entryText">رحلة تبدأ من عمق الغابة</p><button class="btn primary start-btn" onclick="startJourney()" data-i18n="start">ابدأ الرحلة</button></div></div>
@@ -368,6 +451,37 @@ window.addEventListener('load',()=>{
     setLang(localStorage.getItem('abdullahLang')||'ar');
   }
 });
+</script>
+
+
+<script>
+/* ===== LINKO PATCH: BIRDS COMPLETE FULL SCREEN PATH ===== */
+(function(){
+  const oldLayer=document.getElementById('birdLayer');
+  function spawnCleanBird(){
+    const layer=document.getElementById('birdLayer'); if(!layer) return;
+    const dir=Math.random()>.5?1:-1;
+    const b=document.createElement('div'); b.className='bird';
+    const y=(90+Math.random()*260)+'px';
+    const s=(.72+Math.random()*.48).toFixed(2);
+    b.style.setProperty('--start',dir===1?'-180px':'calc(100vw + 180px)');
+    b.style.setProperty('--end',dir===1?'calc(100vw + 180px)':'-180px');
+    b.style.setProperty('--y',y);
+    b.style.setProperty('--s',s);
+    b.style.setProperty('--r',dir===1?'-2deg':'2deg');
+    b.style.setProperty('--dur',(8+Math.random()*3)+'s');
+    b.innerHTML=`<svg viewBox="0 0 100 55" xmlns="http://www.w3.org/2000/svg" style="${dir===-1?'transform:scaleX(-1)':''}">
+      <path class="wing-l" d="M49 27 C30 4 10 5 0 18 C20 19 32 31 49 31 Z" fill="rgba(24,28,20,.96)"/>
+      <path class="wing-r" d="M51 27 C70 4 90 5 100 18 C80 19 68 31 51 31 Z" fill="rgba(20,24,18,.96)"/>
+      <ellipse cx="50" cy="29" rx="10" ry="6" fill="rgba(14,16,12,.98)"/>
+      <path d="M57 28 L70 24 L60 32 Z" fill="rgba(12,12,10,.98)"/>
+    </svg>`;
+    layer.appendChild(b);
+    setTimeout(()=>b.remove(),12000);
+    if(Math.random()>.62) setTimeout(spawnCleanBird,850);
+  }
+  setInterval(spawnCleanBird,6500);
+})();
 </script>
 
 </body></html>
